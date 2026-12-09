@@ -3,14 +3,13 @@ Description=tmux default session (detached)
 Documentation=man:tmux(1)
 
 [Service]
-Type=forking
+Type=simple
 Environment=DISPLAY=:0
-ExecStart=/usr/bin/tmux new-session -d
-
-ExecStop=/home/lauri/.tmux/plugins/tmux-resurrect/scripts/save.sh
-ExecStop=/usr/bin/tmux kill-server
+ExecStart=/bin/bash -c '/usr/bin/tmux new-session -d -s S1 -n opencode; while /usr/bin/tmux has-session -t S1 2>/dev/null; do sleep 5; done; exit 1'
+ExecStop=-/home/lauri/.tmux/plugins/tmux-resurrect/scripts/save.sh
+ExecStop=-/usr/bin/tmux kill-server
 KillMode=control-group
-
+Restart=always
 RestartSec=2
 
 [Install]

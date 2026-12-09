@@ -136,3 +136,4 @@ cpa() {
 
 # Added by Antigravity CLI installer
 export PATH="/home/lauri/.local/bin:$PATH"
+export PATH="$PATH:$(go env GOPATH)/bin"
